@@ -4,6 +4,12 @@
 | :--- | :--- | :--- |
 | Matteo | Nitrati | nitratimatteo@gmail.comm |
 
+Base commands for git push and pull
+
+git add . (added the changes or new files)
+git commit -m "description" (create a commit with him description)
+git push (push the changes inside the commit)
+
 # World Crypto & Equities Monitor (`Working_CRY`)
 
 A web-based dashboard for monitoring **24/7 continuous cryptocurrency markets** and **exchange-based global equities ("Azioni")** across major world market sessions (US, EU, Asia, and 24/7 Crypto). Built on a client/server web architecture with server-side PHP endpoints, a layered backend structure, and an interactive browser interface (`mercati.php`).
