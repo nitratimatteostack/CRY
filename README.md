@@ -1,11 +1,12 @@
 # CRY
 Insied in this repository, you can show the code for webiste to view the crypto line or another actiong for invest 
---------------------------------------------------------------------------------------------
 
 # MANTAINER
+
 | Nome   | Cognome | Contatti |
+| :--- | :--- | :--- |
 | Matteo | Nitrati | nitratimatteo@gmail.comm |
---------------------------------------------------------------------------------------------
+
 # World Crypto & Equities Monitor (`Working_CRY`)
 
 A web-based dashboard for monitoring **24/7 continuous cryptocurrency markets** and **exchange-based global equities ("Azioni")** across major world market sessions (US, EU, Asia, and 24/7 Crypto). Built on a client/server web architecture with server-side PHP endpoints, a layered backend structure, and an interactive browser interface (`mercati.php`).
