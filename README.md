@@ -4,11 +4,11 @@
 | :--- | :--- | :--- |
 | Matteo | Nitrati | nitratimatteo@gmail.comm |
 
-Base commands for git push and pull
+#Base commands for git push and pull
 
-git add . (added the changes or new files)
-git commit -m "description" (create a commit with him description)
-git push (push the changes inside the commit)
+* git add . (added the changes or new files),
+* git commit -m "description" (create a commit with him description),
+* git push (push the changes inside the commit)
 
 # World Crypto & Equities Monitor (`Working_CRY`)
 
