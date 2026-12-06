@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar Mercati — cripto, borsa e piano d'investimento</title>
+<meta name="description" content="Segui l'andamento di criptovalute e borsa in tempo reale e costruisci un piano d'investimento adatto al tuo profilo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#mercati-oggi" aria-label="Radar Mercati, torna su">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="#315CFF" stroke-width="2"/><circle cx="14" cy="14" r="7.5" fill="none" stroke="#E9EDF5" stroke-opacity=".45" stroke-width="1.5"/><path d="M14 14 L24 7" stroke="#E9EDF5" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="10" r="2.4" fill="#315CFF"/></svg>
+      Radar Mercati
+    </a>
+    <nav aria-label="Sezioni">
+      <a href="#tabellone">Tabellone</a>
+      <a href="#consulente">Consulente</a>
+      <a href="#metodo">Metodo</a>
+      <a href="#impostazioni">Dati</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main>
+<section class="band night hero" id="mercati-oggi">
+  <svg class="radar" viewBox="0 0 600 600" aria-hidden="true">
+    <defs>
+      <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#315CFF" stop-opacity=".22"/><stop offset="1" stop-color="#315CFF" stop-opacity="0"/></radialGradient>
+      <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#315CFF" stop-opacity="0"/><stop offset="1" stop-color="#5b7cff" stop-opacity=".55"/></linearGradient>
+    </defs>
+    <circle cx="300" cy="300" r="290" fill="url(#rg)"/>
+    <g fill="none" stroke="#8b95a7" stroke-opacity=".18">
+      <circle cx="300" cy="300" r="280"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="140"/><circle cx="300" cy="300" r="70"/>
+      <path d="M20 300H580M300 20V580M102 102L498 498M498 102L102 498"/>
+    </g>
+    <g class="sweep"><path d="M300 300 L580 300 A280 280 0 0 0 498 102 Z" fill="url(#sw)"/><path d="M300 300 L580 300" stroke="#7aa2ff" stroke-width="2"/></g>
+    <g fill="#7aa2ff"><circle class="blip" cx="420" cy="210" r="5"/><circle class="blip b2" cx="190" cy="380" r="4"/><circle class="blip b3" cx="350" cy="470" r="4"/><circle class="blip b4" cx="240" cy="160" r="3"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="hhead">
+      <div>
+        <p class="stamp" id="stamp">Mercati oggi</p>
+        <h1 id="headline">Cripto e borsa in un colpo d'occhio</h1>
+      </div>
+      <div class="status" id="status" role="status"><span class="dot"></span><span id="statusTxt">Caricamento dati…</span></div>
+    </div>
+
+    <div class="tiles" id="tiles" aria-label="Quotazioni principali"></div>
+
+    <div class="panel">
+      <div class="phead">
+        <div>
+          <div class="chname" id="chName">Bitcoin</div>
+          <div class="chline"><span class="chprice num" id="chPrice">–</span><span class="pill num" id="chCh">–</span><span class="chsub" id="chSub"></span></div>
+        </div>
+        <div class="seg" id="ranges" role="group" aria-label="Periodo del grafico">
+          <button data-r="7">7G</button><button data-r="30">1M</button><button data-r="90" class="on">3M</button><button data-r="365">1A</button>
+        </div>
+      </div>
+      <div class="fig" id="mainFig"><svg id="mainSvg" role="img" aria-label="Grafico del prezzo"></svg><div class="tip" id="tip" hidden></div></div>
+    </div>
+    <p class="note nnote" id="demoNote" hidden></p>
+  </div>
+</section>
+
+<section class="band soft" id="tabellone">
+  <div class="wrap">
+    <div class="sechead">
+      <div>
+        <h2>Tabellone</h2>
+        <p class="lead">Prezzi, variazioni e direzione del trend. Clicca una riga per aprire il grafico.</p>
+      </div>
+      <div class="tools">
+        <div class="seg light" id="tabs" role="tablist">
+          <button role="tab" data-t="c" class="on" aria-selected="true">Cripto</button>
+          <button role="tab" data-t="s" aria-selected="false">Azioni ed ETF</button>
+        </div>
+        <label class="search"><span class="sr">Cerca</span><input id="q" type="search" placeholder="Cerca nome o simbolo" autocomplete="off"></label>
+      </div>
+    </div>
+    <div class="scroll tablebox">
+      <table class="mkt">
+        <thead><tr><th>Asset</th><th class="r">Prezzo</th><th class="r">24 ore</th><th class="r">7 giorni</th><th class="r">30 giorni</th><th class="r">1 anno</th><th>Andamento</th><th>Trend</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">Trend: <b>rialzo</b> se il prezzo sale da un mese senza cedere nell'ultima settimana, <b>ribasso</b> nel caso opposto, <b>laterale</b> altrimenti. È una lettura del passato, non una previsione.</p>
+  </div>
+</section>
+
+<section class="band" id="consulente">
+  <div class="wrap">
+    <div class="sechead">
+      <div>
+        <h2>Dove investire e come farlo: il tuo piano</h2>
+        <p class="lead">Rispondi a sette domande. Il piano si aggiorna mentre scegli.</p>
+      </div>
+    </div>
+    <div class="adv">
+      <form class="form" id="advForm" autocomplete="off">
+        <div class="row2">
+          <label class="fld">Età<input type="number" id="eta" min="14" max="99" value="18" inputmode="numeric"></label>
+          <label class="fld">Capitale iniziale (€)<input type="number" id="cap" min="0" step="100" value="1000" inputmode="numeric"></label>
+        </div>
+        <label class="fld">Versamento mensile (€)<input type="number" id="mens" min="0" step="10" value="100" inputmode="numeric"></label>
+        <label class="fld">Per quanti anni puoi lasciare investiti i soldi? <output id="orizOut">10 anni</output>
+          <input type="range" id="oriz" min="1" max="40" value="10"></label>
+        <fieldset class="q"><legend>Hai un fondo d'emergenza (3–6 mesi di spese)?</legend>
+          <div class="seg2"><label><input type="radio" name="emerg" value="1" checked><span>Sì</span></label><label><input type="radio" name="emerg" value="0"><span>Non ancora</span></label></div></fieldset>
+        <fieldset class="q"><legend>Se il portafoglio perdesse il 30% in pochi mesi…</legend>
+          <div class="seg2"><label><input type="radio" name="react" value="0"><span>Venderei</span></label><label><input type="radio" name="react" value="15" checked><span>Aspetterei</span></label><label><input type="radio" name="react" value="25"><span>Comprerei</span></label></div></fieldset>
+        <fieldset class="q"><legend>Esperienza con gli investimenti</legend>
+          <div class="seg2"><label><input type="radio" name="exp" value="0"><span>Nessuna</span></label><label><input type="radio" name="exp" value="5" checked><span>Un po'</span></label><label><input type="radio" name="exp" value="10"><span>Buona</span></label></div></fieldset>
+        <fieldset class="q"><legend>Obiettivo principale</legend>
+          <div class="seg2"><label><input type="radio" name="goal" value="0"><span>Proteggere</span></label><label><input type="radio" name="goal" value="10" checked><span>Crescere con calma</span></label><label><input type="radio" name="goal" value="20"><span>Massima crescita</span></label></div></fieldset>
+      </form>
+
+      <div class="result" id="result" aria-live="polite">
+        <div class="prof">
+          <div><span class="mute">Il tuo profilo</span><h3 class="pname" id="pName">–</h3></div>
+          <div class="pret"><span class="mute">Rendimento atteso stimato</span><b class="num" id="pRet">–</b></div>
+        </div>
+        <p id="pDesc" class="pdesc"></p>
+        <div class="warn" id="warn" hidden></div>
+
+        <h4>Dove mettere i soldi</h4>
+        <div class="allocwrap">
+          <div class="donut"><svg id="donut" viewBox="0 0 200 200" role="img" aria-label="Ripartizione del portafoglio"></svg><div class="dc"><b id="dcVal">–</b><span>al mese</span></div></div>
+          <div class="alloc" id="alloc"></div>
+        </div>
+
+        <h4>Quanto potresti avere</h4>
+        <div class="kpis" id="kpis"></div>
+        <div class="fig small"><svg id="projSvg" role="img" aria-label="Proiezione del capitale"></svg></div>
+        <p class="note" id="assume"></p>
+
+        <h4>Il modo migliore per farlo</h4>
+        <ol class="steps" id="steps"></ol>
+
+        <h4>Momento di mercato</h4>
+        <ul class="moment" id="moment"></ul>
+        <p class="note">Questi segnali non cambiano l'allocazione: servono a capire il contesto, non a indovinare il momento giusto per entrare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="metodo">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Le regole che funzionano davvero</h2><p class="lead">Poche, noiose ed efficaci. Valgono per chi parte con 50 € al mese come per chi ne ha 50.000.</p></div></div>
+    <div class="cards">
+      <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Prima la base</h3><p>Un fondo d'emergenza di 3–6 mesi di spese su un conto deposito svincolabile. Senza, al primo imprevisto vendi nel momento peggiore.</p></article>
+      <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><h3>Indici, non scommesse</h3><p>Un ETF azionario globale a basso costo compra migliaia di aziende in un colpo. Battere l'indice scegliendo i singoli titoli riesce a pochi, anche tra i professionisti.</p></article>
+      <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></svg><h3>PAC: una cifra fissa al mese</h3><p>Il piano d'accumulo compra più quote quando i prezzi scendono e meno quando salgono, e toglie l'emotività dalle decisioni.</p></article>
+      <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="19" cy="7" r="1.5"/></svg><h3>Cripto come satellite</h3><p>Al massimo il 5–7% del portafoglio, solo ciò che puoi permetterti di perdere. Exchange autorizzati MiCA, autenticazione a due fattori, hardware wallet per importi rilevanti.</p></article>
+      <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><h3>I costi contano</h3><p>Un fondo che costa il 2% l'anno contro un ETF allo 0,2% può mangiarsi un terzo del risultato in 30 anni. Controlla sempre TER e commissioni.</p></article>
+      <article class="card"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg><h3>Errori da evitare</h3><p>Leva e derivati, trading giornaliero, comprare dopo un rialzo visto sui social, mettere tutto su un titolo, vendere nel panico.</p></article>
+    </div>
+
+    <div class="tax">
+      <h3>Tasse in Italia nel 2026</h3>
+      <div class="scroll">
+        <table class="taxt stack">
+          <thead><tr><th>Strumento</th><th>Aliquota sui guadagni</th><th>Nota</th></tr></thead>
+          <tbody>
+            <tr><td>ETF, azioni, ETC sull'oro</td><td class="num">26%</td><td>Con il regime amministrato le tasse le calcola e versa il broker.</td></tr>
+            <tr><td>BTP e titoli di Stato (anche UE e white list)</td><td class="num">12,5%</td><td>Anche per la quota di titoli di Stato dentro gli ETF obbligazionari.</td></tr>
+            <tr><td>Criptovalute (BTC, ETH, altcoin)</td><td class="num">33%</td><td>Dal 1° gennaio 2026, senza soglia di esenzione. Le stablecoin in euro restano al 26%.</td></tr>
+            <tr><td>Conto titoli e cripto detenute</td><td class="num">0,2% annuo</td><td>Imposta di bollo sul valore del conto titoli; imposta analoga del 2 per mille sulle cripto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Le cripto su exchange esteri vanno indicate in dichiarazione dei redditi. Verifica la tua situazione con un commercialista.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="impostazioni">
+  <div class="wrap">
+    <div class="sechead"><div><h2>Fonti dei dati</h2><p class="lead">Le cripto arrivano da CoinGecko senza configurazione. Per la borsa serve una chiave gratuita di Twelve Data.</p></div></div>
+    <div class="setgrid">
+      <div class="setcard">
+        <h3>Chiave Twelve Data</h3>
+        <p>Registrati su <a href="https://twelvedata.com/pricing" rel="noopener">twelvedata.com</a> (piano Basic gratuito), copia la chiave API e incollala qui. Resta salvata solo in questo browser.</p>
+        <form id="keyForm" class="keyrow">
+          <label class="sr" for="tdKey">Chiave API</label>
+          <input id="tdKey" type="password" placeholder="Incolla la chiave API" autocomplete="off">
+          <button type="submit" class="btn">Salva e carica</button>
+          <button type="button" class="btn ghost" id="keyClear">Rimuovi</button>
+        </form>
+        <p class="note" id="keyMsg"></p>
+      </div>
+      <div class="setcard">
+        <h3>Aggiornamento</h3>
+        <ul class="plain">
+          <li>Cripto: ogni 60 secondi, prezzi in euro.</li>
+          <li>Azioni ed ETF: ogni 5 minuti, prezzi in dollari, chiusure giornaliere più l'ultimo prezzo.</li>
+          <li>Senza connessione alle fonti, il sito mostra dati dimostrativi e lo segnala in alto.</li>
+        </ul>
+        <button class="btn ghost" id="refresh" type="button">Aggiorna ora</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band night foot">
+  <div class="wrap">
+    <p><b>Radar Mercati</b> è uno strumento educativo: non è consulenza finanziaria personalizzata e non sostituisce un consulente abilitato iscritto all'albo OCF. I rendimenti passati non garantiscono quelli futuri; le proiezioni sono stime basate su ipotesi.</p>
+    <p class="mute">Dati: <a href="https://www.coingecko.com" rel="noopener">CoinGecko</a> · <a href="https://twelvedata.com" rel="noopener">Twelve Data</a></p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
